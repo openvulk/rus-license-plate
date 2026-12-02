@@ -6,6 +6,25 @@ SVG содержит встроенный шрифт и собственные �
 
 ## Подключение
 
+### Через npm
+
+После публикации пакета в npm его можно установить в проект со сборщиком:
+
+```bash
+npm install @openvulk/rus-license-plate
+```
+
+```js
+import { defineRusLicensePlate } from '@openvulk/rus-license-plate';
+
+defineRusLicensePlate();
+```
+
+В HTML используйте `<rus-license-plate number="А123АА77" type="1"></rus-license-plate>`.
+Импорт предназначен для браузера; при серверном рендеринге загружайте модуль только на клиенте.
+
+### Без сборщика
+
 Скопируйте готовый файл [`dist/rus-license-plate.js`](dist/rus-license-plate.js) на свой сайт и подключите его как ES-модуль:
 
 ```html
@@ -132,3 +151,30 @@ Vite собирает `src/rus-license-plate.js`, затем Terser минифи
 | `dist/rus-license-plate.js` | Готовая минифицированная сборка |
 | `index.html` | Примеры использования |
 | `vite.config.js` | Настройки сборки |
+
+## Публикация в npm
+
+Пакет настроен для публичной публикации под именем `@openvulk/rus-license-plate`.
+Для публикации нужен доступ к соответствующему аккаунту или организации `openvulk` в npm.
+
+Проверьте состав пакета:
+
+```bash
+npm pack --dry-run
+```
+
+Перед упаковкой и публикацией скрипт `prepack` автоматически запускает тесты и сборку.
+В пакет входят только `dist/rus-license-plate.js`, `package.json`, `README.md` и `LICENSE`.
+Исходники, тесты, примеры и конфигурация Vite доступны в GitHub-репозитории.
+
+Для публикации новой версии обновите `version` в `package.json` и `package-lock.json`,
+затем выполните:
+
+```bash
+npm login
+npm publish
+```
+
+## Лицензия
+
+MIT. См. [LICENSE](LICENSE).

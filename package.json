@@ -1,15 +1,32 @@
 {
-  "name": "rus-license-plate",
+  "name": "@openvulk/rus-license-plate",
   "version": "1.0.0",
   "description": "Веб-компонент для отображения автомобильных номеров РФ",
-  "main": "dist/rus-license-plate.js",
-  "module": "dist/rus-license-plate.js",
+  "main": "./dist/rus-license-plate.js",
+  "module": "./dist/rus-license-plate.js",
+  "exports": "./dist/rus-license-plate.js",
+  "files": [
+    "dist/rus-license-plate.js"
+  ],
   "type": "module",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openvulk/rus-license-plate.git"
+  },
+  "homepage": "https://github.com/openvulk/rus-license-plate#readme",
+  "bugs": {
+    "url": "https://github.com/openvulk/rus-license-plate/issues"
+  },
   "scripts": {
     "test": "node --test",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepack": "npm test && npm run build"
   },
   "keywords": [
     "web-component",
