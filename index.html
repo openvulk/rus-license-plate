@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>rus-license-plate: примеры использования</title>
+  <script type="module">
+    import { defineRusLicensePlate } from './dist/rus-license-plate.js';
+    defineRusLicensePlate();
+  </script>
+  <style>
+    * { font-family: sans-serif; }
+    .example { margin-bottom: 30px; text-align: center;}
+    .example rus-license-plate {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .description { margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+<div class="examples">
+  <div class="example">
+    <rus-license-plate number="H678TT77" type="1"></rus-license-plate>
+    <div class="description"><b>Тип 1</b> для легковых, грузовых автомобилей и автобусов (кроме отнесённых к типу 1Б)</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="C227HA69" type="1А"></rus-license-plate>
+    <div class="description"><b>Тип 1А</b> для легковых, грузовых автомобилей и автобусов с нестандартным местом крепления (кроме отнесённых к типу 1Б)</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="AO36578" type="1Б"></rus-license-plate>
+    <div class="description"><b>Тип 1Б</b> для легковых такси, транспортных средств, оборудованных для перевозок более восьми человек, осуществляющих перевозку на основании лицензии</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="AH733747" type="2"></rus-license-plate>
+    <div class="description"><b>Тип 2</b> для автомобильных прицепов и полуприцепов</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="3773MM55" type="3"></rus-license-plate>
+    <div class="description"><b>Тип 3</b> для тракторов, самоходных дорожно-строительных и иных машин и прицепов (полуприцепов) к ним</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="8776AE64" type="4"></rus-license-plate>
+    <div class="description"><b>Тип 4</b> для мотоциклов</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="MM55AA77" type="4Б"></rus-license-plate>
+    <div class="description"><b>Тип 4Б</b> для мопедов</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="0245OK77" type="5"></rus-license-plate>
+    <div class="description"><b>Тип 5</b> для военных легковых, грузовых автомобилей и автобусов</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="CT176976" type="6"></rus-license-plate>
+    <div class="description"><b>Тип 6</b> для военных автомобильных прицепов и полуприцепов</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="1895TC25" type="7"></rus-license-plate>
+    <div class="description"><b>Тип 7</b> для военных тракторов, самоходных дорожно-строительных и иных машин и прицепов (полуприцепов) к ним</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="4400PH50" type="8"></rus-license-plate>
+    <div class="description"><b>Тип 8</b> для военных мотоциклов, внедорожных мототранспортных средств</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="002CD178" type="9"></rus-license-plate>
+    <div class="description"><b>Тип 9</b> для легковых автомобилей глав дипломатических представительств</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="002D04078" type="10"></rus-license-plate>
+    <div class="description"><b>Тип 10</b> для легковых, грузовых автомобилей и автобусов дипломатических представительств, консульских учреждений</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="D8762377" type="11"></rus-license-plate>
+    <div class="description"><b>Тип 11</b> для мотоциклов дипломатических представительств, консульских учреждений</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="CM655K78" type="15"></rus-license-plate>
+    <div class="description"><b>Тип 15</b> для легковых, грузовых, грузопассажирских автомобилей, автобусов, автомобильных прицепов и полуприцепов, временно допущенных к участию в дорожном движении</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="A123478" type="20"></rus-license-plate>
+    <div class="description"><b>Тип 20</b> для легковых, грузовых автомобилей и автобусов, принадлежащих органам внутренних дел</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="012A36" type="21"></rus-license-plate>
+    <div class="description"><b>Тип 21</b> для легковых, автомобильных прицепов и полуприцепов, принадлежащих органам внутренних дел</div>
+  </div>
+
+  <div class="example">
+    <rus-license-plate number="5537A99" type="22"></rus-license-plate>
+    <div class="description"><b>Тип 22</b> для легковых, мотоциклов, внедорожных мототранспортных средств, принадлежащих органам внутренних дел</div>
+  </div>
+</div>
+
+</body>
+</html>
