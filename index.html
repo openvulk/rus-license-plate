@@ -2,24 +2,91 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>rus-license-plate: примеры использования</title>
-  <script type="module">
-    import { defineRusLicensePlate } from './dist/rus-license-plate.js';
-    defineRusLicensePlate();
-  </script>
-  <style>
-    * { font-family: sans-serif; }
-    .example { margin-bottom: 30px; text-align: center;}
-    .example rus-license-plate {
-      display: block;
-      max-width: 100%;
-      height: auto;
-    }
-    .description { margin-top: 8px; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Генератор автомобильных номеров России — скачать SVG и PNG</title>
+  <meta name="description" content="Создайте картинку российского автомобильного номера онлайн. Введите номер, выберите оформление и скачайте изображение в SVG или PNG. Обычные, двухстрочные, мотоциклетные и другие номера.">
+  <link rel="canonical" href="https://openvulk.github.io/rus-license-plate/">
+  <link rel="stylesheet" href="./demo/generator.css">
+  <script type="module" src="./demo/generator.js"></script>
 </head>
 <body>
+<header class="site-header">
+  <a class="brand" href="./">rus-license-plate</a>
+  <a href="https://github.com/openvulk/rus-license-plate#readme">Разработчикам</a>
+</header>
+<main>
+  <section class="intro" aria-labelledby="page-title">
+    <p class="eyebrow">Картинка номера за несколько секунд</p>
+    <h1 id="page-title">Генератор автомобильных номеров России</h1>
+    <p class="lead">Введите госномер, выберите оформление и сохраните готовое изображение для макета, объявления или презентации. Бесплатно, без регистрации.</p>
+  </section>
 
+  <section class="generator" aria-label="Создать картинку автомобильного номера">
+    <form id="plate-form" class="controls">
+      <label for="plate-number">Номер автомобиля</label>
+      <input id="plate-number" name="number" value="А123АА77" placeholder="А123АА77" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="number-help number-error">
+      <p class="help" id="number-help">Можно вводить русские или латинские буквы. Регистр и пробелы не важны.</p>
+      <label for="plate-type">Оформление номера</label>
+      <select id="plate-type" name="type" aria-describedby="type-help">
+        <option value="1">Обычный автомобильный — тип 1</option>
+        <option value="1А">Двухстрочный автомобильный — тип 1А</option>
+        <option value="1Б">Такси и пассажирский транспорт — тип 1Б</option>
+        <option value="2">Автомобильный прицеп — тип 2</option>
+        <option value="3">Трактор и самоходная машина — тип 3</option>
+        <option value="4">Мотоцикл — тип 4</option>
+        <option value="4Б">Мопед — тип 4Б</option>
+        <option value="5">Военный автомобиль — тип 5</option>
+        <option value="6">Военный автомобильный прицеп — тип 6</option>
+        <option value="7">Военный трактор — тип 7</option>
+        <option value="8">Военный мотоцикл — тип 8</option>
+        <option value="9">Автомобиль главы диппредставительства — тип 9</option>
+        <option value="10">Дипломатический автомобиль — тип 10</option>
+        <option value="11">Дипломатический мотоцикл — тип 11</option>
+        <option value="15">Временно допущенный транспорт — тип 15</option>
+        <option value="20">Автомобиль органов внутренних дел — тип 20</option>
+        <option value="21">Прицеп органов внутренних дел — тип 21</option>
+        <option value="22">Мотоцикл органов внутренних дел — тип 22</option>
+      </select>
+      <p class="help" id="type-help">Пример для выбранного оформления: <span id="type-example">Н678ТТ77</span>.</p>
+      <button id="use-example" class="text-button" type="button" disabled>Подставить пример</button>
+      <p id="number-error" class="error" role="status" aria-live="polite"></p>
+      <noscript><p class="error">Для генерации и скачивания картинки включите JavaScript в браузере.</p></noscript>
+    </form>
+
+    <div class="result">
+      <p class="result-label">Ваш номер</p>
+      <div class="preview-area">
+        <rus-license-plate id="plate-preview" hidden></rus-license-plate>
+        <p id="preview-placeholder" class="preview-placeholder">Загрузка генератора…</p>
+      </div>
+      <p class="help result-size" id="result-size" aria-live="polite"></p>
+      <label for="png-scale">Размер PNG</label>
+      <select id="png-scale" name="png-scale">
+        <option value="1">Оригинальный размер — 1×</option>
+        <option value="2" selected>Увеличенный — 2×</option>
+        <option value="3">Большой — 3×</option>
+      </select>
+      <div class="download-actions">
+        <button id="download-svg" class="button button-primary" type="button" disabled>Скачать SVG</button>
+        <button id="download-png" class="button button-secondary" type="button" disabled>Скачать PNG</button>
+      </div>
+      <p id="download-status" class="help" role="status" aria-live="polite">Запускаем генератор…</p>
+    </div>
+  </section>
+
+  <section class="instructions" aria-labelledby="instructions-title">
+    <h2 id="instructions-title">Как создать и сохранить картинку госномера</h2>
+    <ol>
+      <li>Введите буквы, цифры и код региона вашего номера.</li>
+      <li>Выберите нужное оформление. Если формат отличается, подставьте пример и замените символы.</li>
+      <li>Скачайте SVG для масштабирования без потери качества или PNG для отправки и вставки в документы.</li>
+    </ol>
+    <p>Изображение создаётся в вашем браузере: введённый номер не отправляется на сервер. SVG содержит собственный шрифт и стили. Проверка формата не подтверждает существование номера или региона.</p>
+  </section>
+
+  <section class="examples-section" aria-labelledby="examples-title">
+    <h2 id="examples-title">Примеры оформления автомобильных номеров</h2>
+    <p class="section-description">18 вариантов: от обычного автомобильного номера до мотоциклетного, военного и дипломатического.</p>
 <div class="examples">
   <div class="example">
     <rus-license-plate number="H678TT77" type="1"></rus-license-plate>
@@ -111,6 +178,10 @@
     <div class="description"><b>Тип 22</b> для легковых, мотоциклов, внедорожных мототранспортных средств, принадлежащих органам внутренних дел</div>
   </div>
 </div>
-
+  </section>
+</main>
+<footer class="site-footer">
+  <p>Нужен госномер на вашем сайте? <a href="https://github.com/openvulk/rus-license-plate#readme">Документация JavaScript-компонента</a> · <a href="https://www.npmjs.com/package/@openvulk/rus-license-plate">Пакет в npm</a></p>
+</footer>
 </body>
 </html>

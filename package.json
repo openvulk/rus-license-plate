@@ -1,6 +1,6 @@
 {
   "name": "@openvulk/rus-license-plate",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Веб-компонент для отображения автомобильных номеров РФ",
   "main": "./dist/rus-license-plate.js",
   "module": "./dist/rus-license-plate.js",
